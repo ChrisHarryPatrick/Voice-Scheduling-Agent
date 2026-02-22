@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar setup – Voice Scheduling Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .setup-box { max-width: 480px; margin: 2rem auto; padding: 1.5rem; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
+    .setup-box h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+    .setup-box p { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+    .setup-box .success { color: var(--success); }
+    .setup-box .error { color: var(--error); }
+    .setup-box a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="setup-box">
+      <h2>Google Calendar setup</h2>
+      <p id="message">Connect your Google account so the assistant can create events.</p>
+      <p id="statusText"></p>
+      <p><a href="index.html">← Back to assistant</a></p>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const success = params.get("success");
+    const error = params.get("error");
+
+    const statusText = document.getElementById("statusText");
+    const message = document.getElementById("message");
+
+    if (success) {
+      message.textContent = "You're all set. You can create events with the voice assistant.";
+      statusText.innerHTML = '<span class="success">Calendar connected successfully.</span>';
+    } else if (error) {
+      message.textContent = "Something went wrong during authorization.";
+      statusText.innerHTML = '<span class="error">' + decodeURIComponent(error) + '</span>';
+    } else {
+      fetch("/api/calendar/status")
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.configured) {
+            statusText.innerHTML = '<span class="success">Calendar is already connected.</span>';
+            return;
+          }
+          return fetch("/api/calendar/auth-url").then((r) => r.json());
+        })
+        .then((data) => {
+          if (data && data.url) {
+            statusText.innerHTML = '<a href="' + data.url + '">Click here to connect Google Calendar</a>';
+          }
+        })
+        .catch(() => {
+          statusText.innerHTML = '<span class="error">Could not reach server. Start the backend and refresh.</span>';
+        });
+    }
+  </script>
+</body>
+</html>

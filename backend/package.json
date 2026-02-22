@@ -1,0 +1,19 @@
+{
+  "name": "voice-scheduling-agent-backend",
+  "version": "1.0.0",
+  "description": "Backend for voice scheduling agent - LLM and Google Calendar",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "googleapis": "^144.0.0",
+    "openai": "^4.73.0"
+  }
+}

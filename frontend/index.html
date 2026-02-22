@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Scheduling Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Voice Scheduling Agent</h1>
+      <p class="subtitle">Say your name, date, time, and optional title. I’ll add the event to your calendar.</p>
+    </header>
+
+    <div class="status-bar">
+      <span id="status" class="status idle">Ready</span>
+      <a href="setup.html" class="setup-link">Calendar setup</a>
+    </div>
+
+    <div class="conversation" id="conversation" aria-live="polite"></div>
+
+    <div class="controls">
+      <button type="button" id="startBtn" class="btn primary" aria-label="Start conversation">
+        Start conversation
+      </button>
+      <button type="button" id="listenBtn" class="btn secondary" disabled aria-label="Push to talk">
+        Push to talk
+      </button>
+    </div>
+
+    <div class="transcript-row">
+      <label for="transcriptInput">Or type your message:</label>
+      <div class="input-row">
+        <input type="text" id="transcriptInput" placeholder="Type here..." />
+        <button type="button" id="sendBtn" class="btn small">Send</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
